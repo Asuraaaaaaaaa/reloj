@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="UTF-8">
 <style>
   body {
     background-color: transparent;
     margin: 0;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    height: 130vh;
-    overflow: hidden;
+    height: 100vh;
     font-family: 'Segoe UI', Arial, sans-serif;
   }
   #reloj {
@@ -19,10 +20,23 @@
     letter-spacing: 3px;
     text-shadow: 0px 3px 12px rgba(0, 0, 0, 0.9);
   }
+  #mensaje {
+    color: rgba(255, 245, 230, 0.9);
+    font-size: 20px;
+    font-weight: 500;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+    text-align: center;
+    max-width: 340px;
+    text-shadow: 0px 2px 8px rgba(0, 0, 0, 0.95);
+    transition: opacity 1s ease-in-out;
+  }
 </style>
 </head>
 <body>
   <div id="reloj"></div>
+  <div id="mensaje"></div>
+
   <script>
     function actualizarReloj() {
       const ahora = new Date();
@@ -33,6 +47,29 @@
     }
     setInterval(actualizarReloj, 1000);
     actualizarReloj();
+
+    const frases = [
+      "¿Desde qué ciudad nos acompañas hoy? 🌍",
+      "¿Qué estás haciendo? Estudiar, leer o descansar ✨",
+      "Deja un ❤️ en pantalla si te gusta este ambiente",
+      "Cuéntanos en el chat cómo está el clima en tu ciudad 🌧️",
+      "Tómate un respiro y disfruta del sonido del fuego 🔥"
+    ];
+
+    let indice = 0;
+    const elementoMensaje = document.getElementById('mensaje');
+
+    function cambiarFrase() {
+      elementoMensaje.style.opacity = 0;
+      setTimeout(() => {
+        elementoMensaje.textContent = frases[indice];
+        elementoMensaje.style.opacity = 1;
+        indice = (indice + 1) % frases.length;
+      }, 1000);
+    }
+
+    cambiarFrase();
+    setInterval(cambiarFrase, 25000);
   </script>
 </body>
 </html>
